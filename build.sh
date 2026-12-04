@@ -25,6 +25,12 @@ STAGING=$(mktemp -d)
 trap 'rm -rf "$STAGING"' EXIT
 cp -R "$APP" "$STAGING/"
 ln -s /Applications "$STAGING/Applications"
-hdiutil create -volname "Call Switcher" -srcfolder "$STAGING" -ov -format UDZO "$DMG"
+# hdiutil sometimes fails with "Resource busy" (seen on CI runners), so retry a few times.
+for attempt in {1..5}; do
+  hdiutil create -volname "Call Switcher" -srcfolder "$STAGING" -ov -format UDZO "$DMG" && break
+  (( attempt == 5 )) && exit 1
+  echo "hdiutil failed (attempt $attempt), retrying..." >&2
+  sleep $(( attempt * 5 ))
+done
 
 echo "Fertig: $APP und $DMG"
