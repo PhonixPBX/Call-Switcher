@@ -143,7 +143,7 @@ py2app needs a framework build of Python (Homebrew or python.org), so `pyproject
 uv to use only installed interpreters and never download its own. Python 3.15 does not work
 yet: py2app 0.28 misses new standard library modules and the app fails to launch.
 
-Renovate keeps the Python packages and GitHub Actions up to date.
+Renovate keeps the Python packages (by refreshing `uv.lock` weekly) and GitHub Actions up to date.
 
 ### Linux
 
@@ -163,7 +163,7 @@ The script builds the Flatpak with `flatpak-builder` (or the `org.flatpak.Builde
 and packs it as `dist/CallSwitcher-<version>-<arch>.flatpak`. The manifest and the desktop
 integration are in [packaging/linux/](packaging/linux/). The Python packages for the Flatpak
 (`python3-requirements.json`) are taken from `uv.lock`; after changing dependencies, run
-`uv run packaging/linux/requirements.py` (CI checks that the file is up to date).
+`uv run packaging/linux/requirements.py` (CI checks that the file is up to date; on Renovate branches a workflow regenerates it).
 
 #### Build setup
 
