@@ -21,7 +21,7 @@ jobs:
         with:
           python-version-file: .python-version
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Regenerate python3-requirements.json
         run: uv run --isolated --no-project --with packaging python packaging/linux/requirements.py
