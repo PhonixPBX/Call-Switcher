@@ -72,7 +72,7 @@ jobs:
 
   test-linux:
     name: Test (Linux)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -101,7 +101,7 @@ jobs:
 
   flatpak:
     name: Flatpak
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
 
