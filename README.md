@@ -143,7 +143,7 @@ py2app needs a framework build of Python (Homebrew or python.org), so `pyproject
 uv to use only installed interpreters and never download its own. Python 3.15 does not work
 yet: py2app 0.28 misses new standard library modules and the app fails to launch.
 
-Dependabot keeps the Python packages and GitHub Actions up to date.
+Renovate keeps the Python packages and GitHub Actions up to date.
 
 ### Linux
 
