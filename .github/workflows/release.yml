@@ -28,7 +28,7 @@ jobs:
         with:
           python-version-file: .python-version
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         run: uv sync --locked --python "${{ steps.python.outputs.python-path }}"
@@ -60,7 +60,7 @@ jobs:
 
   linux:
     needs: test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -69,7 +69,13 @@ jobs:
           sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
           # Ubuntu 24.04 keeps bubblewrap from creating the build sandbox otherwise.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          # Flathub's CDN sometimes fails for a few minutes (e.g. a redirect loop); retry before giving up.
+          for attempt in 1 2 3 4 5; do
+            flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && break
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            echo "Adding the Flathub remote failed (attempt $attempt), retrying in $((attempt * 30))s"
+            sleep $((attempt * 30))
+          done
 
       - name: Build
         run: ./build-linux.sh
@@ -91,7 +97,7 @@ jobs:
         with:
           python-version-file: .python-version
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
@@ -107,7 +113,7 @@ jobs:
 
   release:
     needs: [macos, linux, windows]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
