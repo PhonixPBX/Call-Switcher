@@ -1,6 +1,6 @@
 [project]
 name = "call-switcher"
-version = "0.1.0rc2"
+version = "0.1.0"
 description = "Menu bar / tray app for macOS, Linux and Windows that places tel: links through a phone app, PhonixPBX or Asterisk ARI"
 readme = "README.md"
 license = "Apache-2.0"
