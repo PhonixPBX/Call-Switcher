@@ -138,10 +138,10 @@ Requires [uv](https://docs.astral.sh/uv/) (`brew install uv`).
 
 The script builds `dist/Call Switcher.app` (ad-hoc signed) and
 `dist/CallSwitcher-<version>-arm64.dmg`. It uses the Python version from `.python-version`
-(3.14); `PYTHON_VERSION=… ./build.sh` overrides it with a version or an interpreter path.
+(3.15); `PYTHON_VERSION=… ./build.sh` overrides it with a version or an interpreter path.
 py2app needs a framework build of Python (Homebrew or python.org), so `pyproject.toml` tells
-uv to use only installed interpreters and never download its own. Python 3.15 does not work
-yet: py2app 0.28 misses new standard library modules and the app fails to launch.
+uv to use only installed interpreters and never download its own. py2app 0.28 misses the new
+`_math_integer` module in Python 3.15, so `pyproject.toml` lists it under `includes`.
 
 Renovate keeps the Python packages (by refreshing `uv.lock` weekly) and GitHub Actions up to date. Minor and patch updates and the weekly `uv.lock` refresh are merged automatically once all checks pass; major updates wait for review.
 
