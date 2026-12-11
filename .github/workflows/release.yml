@@ -3,6 +3,7 @@ name: Release
 # Bump version in pyproject.toml, commit, then push a matching tag:
 #   git tag v1.1.0 && git push origin v1.1.0
 # Pre-releases: version = "0.1.0rc1" in pyproject.toml, tag v0.1.0-rc1.
+# The release is created as a draft: edit the notes on GitHub, then publish it.
 on:
   push:
     tags: ["v*"]
@@ -125,9 +126,9 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: Create GitHub release
+      - name: Create GitHub release (draft)
         env:
           GH_TOKEN: ${{ github.token }}
           PRERELEASE: ${{ needs.macos.outputs.prerelease }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.flatpak dist/*-setup.exe --title "Call Switcher $GITHUB_REF_NAME" --generate-notes $PRERELEASE
+          gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.flatpak dist/*-setup.exe --title "Call Switcher $GITHUB_REF_NAME" --generate-notes --draft $PRERELEASE

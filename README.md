@@ -256,8 +256,8 @@ language; the tests fail if a translation is missing or its placeholders do not 
   on macOS 26 and macOS 27 (runner `xcode-27`, still a preview, so failures there do not
   block), on Linux and on Windows. The DMG, the Flatpak and the Windows installer are attached
   to the workflow run as artifacts.
-- `.github/workflows/release.yml` creates a GitHub release with the DMG, the Flatpak and the
-  Windows installer:
+- `.github/workflows/release.yml` creates a draft GitHub release with the DMG, the Flatpak and
+  the Windows installer:
 
   ```sh
   # Bump the version in pyproject.toml and commit, then:
@@ -265,8 +265,13 @@ language; the tests fail if a translation is missing or its placeholders do not 
   ```
 
   The tag must match the version in `pyproject.toml`, otherwise the release fails. For a
-  release candidate, set `version = "0.1.0rc1"` and tag `v0.1.0-rc1`; it is published as a
+  release candidate, set `version = "0.1.0rc1"` and tag `v0.1.0-rc1`; it is marked as a
   pre-release.
+
+  The draft starts with notes generated from the merged pull requests. Rewrite them for users
+  on the release page (what's new, which file is for which system, how to install), then
+  click **Publish release**. Until then, the release is visible only to people with write
+  access and the download links in this README do not show it.
 
 ## License
 
